@@ -10,14 +10,14 @@ Do not set RPATH nor add explicit -L path to compiler.
 
 Signed-off-by: Petr Písař <ppisar@redhat.com>
 ---
- pcre2-config.in | 12 ------------
- 1 file changed, 12 deletions(-)
+ pcre2-config.in | 22 ----------------------
+ 1 file changed, 22 deletions(-)
 
 diff --git a/pcre2-config.in b/pcre2-config.in
-index 9639a907fd335c1ab87db65e60b70f91b6ed7f28..4c42265f2e0fcea81039fe2442f8413070ee7dca 100644
+index f85e12f8..0193a70a 100644
 --- a/pcre2-config.in
 +++ b/pcre2-config.in
-@@ -28,19 +28,7 @@ if test $# -eq 0; then
+@@ -28,29 +28,7 @@ if test $# -eq 0; then
  fi
  
  libR=
@@ -31,9 +31,19 @@ index 9639a907fd335c1ab87db65e60b70f91b6ed7f28..4c42265f2e0fcea81039fe2442f84130
 -esac
 -
  libS=
--if test @libdir@ != /usr/lib ; then
--  libS=-L@libdir@
--fi
+-case "@libdir@" in
+-  # system locations on Linux, no -L needed
+-  /usr/lib|/usr/lib32|/usr/lib64|/usr/lib/*-gnu*)
+-  ;;
+-  /lib|/lib32|/lib64|/lib/*-gnu*)
+-  ;;
+-  # system locations on AIX and Solaris, no -L needed
+-  /usr/lib/64|/usr/lib/amd*|/usr/lib/sparc*|/usr/lib/ppc*)
+-  ;;
+-  *)
+-  libS="-L@libdir@"
+-  ;;
+-esac
  
  while test $# -gt 0; do
    case "$1" in

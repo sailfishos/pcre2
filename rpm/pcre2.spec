@@ -8,7 +8,7 @@
 %bcond_with pcre2_enables_sealloc
 
 Name:       pcre2
-Version:    10.46
+Version:    10.49
 Release:    1
 Summary:    Perl-compatible regular expression library
 # the library:                          BSD with exceptions
@@ -186,6 +186,9 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}/pcre2
 
 %post utf32 -p /sbin/ldconfig
 %postun utf32 -p /sbin/ldconfig
+
+%check
+make %{?_smp_mflags} check VERBOSE=yes
 
 %files
 %license COPYING LICENCE.md
